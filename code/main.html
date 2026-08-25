@@ -8,6 +8,30 @@
 </head>
 <body>
     <main class="dashboard">
+        <header class="mission-header">
+            <p class="mission-kicker">Emergency operations center</p>
+            <h1>The Mission Emergency Ops</h1>
+        </header>
+        <section class="weather-widget cyclone-widget" aria-labelledby="cyclone-title">
+            <header class="widget-header">
+                <div>
+                    <p class="eyebrow">NHC Atlantic outlook</p>
+                    <h1 id="cyclone-title">Active cyclones</h1>
+                </div>
+                <span class="overlay-status">ATL</span>
+            </header>
+            <figure class="cyclone-frame">
+                <img
+                    id="cyclone-image"
+                    src="https://www.nhc.noaa.gov/xgtwo/resize/xgtwo_atl_2d0_w1024.png"
+                    alt="NOAA National Hurricane Center two-day tropical weather outlook for the Atlantic"
+                >
+            </figure>
+            <footer class="widget-footer">
+                <span id="cyclone-updated">Waiting for outlook update...</span>
+                <a href="https://www.nhc.noaa.gov/cyclones/" target="_blank" rel="noopener noreferrer">NHC cyclone page <span aria-hidden="true">&#8599;</span></a>
+            </footer>
+        </section>
         <section class="weather-widget" aria-labelledby="satellite-title">
             <header class="widget-header">
                 <div>
@@ -20,7 +44,7 @@
             <figure class="satellite-frame">
                 <img
                     id="goes-image"
-                    src="https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/taw/13/latest.jpg"
+                    src="https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/taw/07/latest.jpg"
                     alt="Near real-time NOAA GOES-19 band 7 satellite imagery over the tropical Atlantic"
                 >
                 <figcaption>GOES-19 / ABI band 7 imagery</figcaption>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Stardos+Stencil:wght@400;700&display=swap');
 
 :root {
 	color-scheme: dark;
@@ -27,16 +27,48 @@ body {
 .dashboard {
 	display: grid;
 	min-height: 100vh;
+	min-width: 0;
 	padding: clamp(1rem, 4vw, 4rem);
-	place-items: center;
+	align-content: center;
+}
+
+.mission-header {
+	min-width: 0;
+	width: min(100%, 980px);
+	margin-bottom: clamp(1.5rem, 4vw, 3rem);
+	border-left: 4px solid var(--accent);
+	padding-left: 1rem;
+}
+
+.mission-kicker {
+	margin: 0 0 0.35rem;
+	color: var(--accent);
+	font-size: 0.7rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.mission-header h1 {
+	margin: 0;
+	color: var(--ink);
+	font-family: 'Stardos Stencil', sans-serif;
+	font-size: clamp(2.2rem, 7vw, 5.5rem);
+	font-weight: 700;
+	line-height: 0.95;
+	text-transform: uppercase;
 }
 
 .weather-widget {
+	min-width: 0;
 	width: min(100%, 980px);
 	overflow: hidden;
 	border: 1px solid var(--panel-edge);
 	background: var(--panel);
 	box-shadow: 14px 14px 0 rgba(0, 0, 0, 0.22);
+}
+
+.cyclone-widget {
+	margin-bottom: clamp(1.5rem, 4vw, 3rem);
 }
 
 .widget-header,
@@ -110,6 +142,23 @@ figcaption {
 	font-size: 0.65rem;
 }
 
+.overlay-status {
+	color: var(--signal);
+	font-size: 0.65rem;
+}
+
+.cyclone-frame {
+	margin: 0;
+	background: #080d0c;
+}
+
+.cyclone-frame img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1024 / 576;
+	object-fit: cover;
+}
+
 .widget-footer {
 	color: var(--muted);
 	font-size: 0.7rem;
@@ -135,4 +184,5 @@ figcaption {
 	.widget-footer {
 		gap: 0.65rem;
 	}
+
 }
