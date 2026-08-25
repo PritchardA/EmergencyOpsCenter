@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+	color-scheme: dark;
+	--ink: #eaf1ed;
+	--muted: #91a39b;
+	--panel: #17221f;
+	--panel-edge: #31413a;
+	--accent: #f0b35a;
+	--signal: #6bd39e;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	min-width: 320px;
+	min-height: 100vh;
+	margin: 0;
+	background: #0b1211;
+	background-image: linear-gradient(135deg, rgba(70, 114, 93, 0.16), transparent 42%), linear-gradient(315deg, rgba(240, 179, 90, 0.08), transparent 35%);
+	color: var(--ink);
+	font-family: 'IBM Plex Mono', monospace;
+}
+
+.dashboard {
+	display: grid;
+	min-height: 100vh;
+	padding: clamp(1rem, 4vw, 4rem);
+	place-items: center;
+}
+
+.weather-widget {
+	width: min(100%, 980px);
+	overflow: hidden;
+	border: 1px solid var(--panel-edge);
+	background: var(--panel);
+	box-shadow: 14px 14px 0 rgba(0, 0, 0, 0.22);
+}
+
+.widget-header,
+.widget-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1.25rem 1.5rem;
+}
+
+.widget-header {
+	border-bottom: 1px solid var(--panel-edge);
+}
+
+.eyebrow {
+	margin: 0 0 0.25rem;
+	color: var(--accent);
+	font-size: 0.7rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+h1 {
+	margin: 0;
+	font-family: 'Barlow Condensed', sans-serif;
+	font-size: clamp(1.8rem, 4vw, 3rem);
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 0.95;
+	text-transform: uppercase;
+}
+
+.live-indicator {
+	color: var(--signal);
+	font-size: 0.75rem;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.live-indicator span {
+	display: inline-block;
+	width: 0.55rem;
+	height: 0.55rem;
+	margin-right: 0.35rem;
+	border-radius: 50%;
+	background: var(--signal);
+	box-shadow: 0 0 0 4px rgba(107, 211, 158, 0.14);
+}
+
+.satellite-frame {
+	position: relative;
+	margin: 0;
+	background: #080d0c;
+}
+
+.satellite-frame img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 5 / 3;
+	object-fit: cover;
+}
+
+figcaption {
+	position: absolute;
+	right: 1rem;
+	bottom: 0.85rem;
+	padding: 0.4rem 0.55rem;
+	background: rgba(8, 13, 12, 0.82);
+	color: #d2dfd8;
+	font-size: 0.65rem;
+}
+
+.widget-footer {
+	color: var(--muted);
+	font-size: 0.7rem;
+}
+
+.widget-footer a {
+	color: var(--accent);
+	text-decoration: none;
+}
+
+.widget-footer a:hover,
+.widget-footer a:focus-visible {
+	text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+	.widget-header,
+	.widget-footer {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.widget-footer {
+		gap: 0.65rem;
+	}
+}

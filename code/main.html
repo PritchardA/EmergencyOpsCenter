@@ -1,23 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Emergency Operations Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 <body>
-    <img src="https://cdn.star.nesdis.noaa.gov/GOES19/ABI/CONUS/07/20261240811_GOES19-ABI-CONUS-07-2500x1500.jpg" alt="NOAA GOES Imagery" />
-<script>
-    function refreshImage() {
-    var img = document.getElementById('goes-image');
-    img.src = 'https://cdn.star.nesdis.noaa.gov/GOES19/ABI/CONUS/07/20261240811_GOES19-ABI-CONUS-07-2500x1500.jpg?v=' + new Date().getTime();
-}
-setInterval(refreshImage, 40000); // Refreshes every 15 minutes
-// JavaScript code here
-</script>
+    <main class="dashboard">
+        <section class="weather-widget" aria-labelledby="satellite-title">
+            <header class="widget-header">
+                <div>
+                    <p class="eyebrow">Live satellite feed</p>
+                    <h1 id="satellite-title">Tropical Atlantic band 7</h1>
+                </div>
+                <span class="live-indicator"><span></span> LIVE</span>
+            </header>
 
-<!-- globe view script-->
- 
-<!--<img src="https://cdn.star.nesdis.noaa.gov/GOES19/ABI/FD/07/20261240820_GOES19-ABI-FD-07-1808x1808.jpg" alt="NOAA GOES Imagery" />
-<script>
-    function refreshImage() {
-    var img = document.getElementById('goes-image');
-    img.src = 'https://cdn.star.nesdis.noaa.gov/GOES19/ABI/FD/07/20261240820_GOES19-ABI-FD-07-1808x1808.jpg?v=' + new Date().getTime();
-}
-setInterval(refreshImage, 40000); // Refreshes every 15 minutes
-// JavaScript code here
-</script> -->
+            <figure class="satellite-frame">
+                <img
+                    id="goes-image"
+                    src="https://cdn.star.nesdis.noaa.gov/GOES19/ABI/SECTOR/taw/13/latest.jpg"
+                    alt="Near real-time NOAA GOES-19 band 7 satellite imagery over the tropical Atlantic"
+                >
+                <figcaption>GOES-19 / ABI band 7 imagery</figcaption>
+            </figure>
+
+            <footer class="widget-footer">
+                <span id="last-updated">Waiting for image update...</span>
+                <a href="https://www.star.nesdis.noaa.gov/GOES/sector.php?sat=G19&amp;sector=taw" target="_blank" rel="noopener noreferrer">View NOAA band 7 view <span aria-hidden="true">&#8599;</span></a>
+            </footer>
+        </section>
+    </main>
+    <script src="script.js"></script>
 </body>
+</html>
