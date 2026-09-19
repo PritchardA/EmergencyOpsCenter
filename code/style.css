@@ -58,6 +58,40 @@ body {
 	text-transform: uppercase;
 }
 
+.site-nav {
+	display: flex;
+	width: min(100%, 980px);
+	margin-bottom: clamp(1.5rem, 4vw, 3rem);
+	border-top: 1px solid var(--panel-edge);
+	border-bottom: 1px solid var(--panel-edge);
+	background: rgba(23, 34, 31, 0.72);
+	overflow-x: auto;
+}
+
+.site-nav-link {
+	flex: 1 0 auto;
+	padding: 0.85rem 1rem;
+	color: var(--muted);
+	font-size: 0.7rem;
+	letter-spacing: 0.05em;
+	text-align: center;
+	text-decoration: none;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.site-nav-link:hover,
+.site-nav-link:focus-visible,
+.site-nav-link.active {
+	background: rgba(240, 179, 90, 0.12);
+	color: var(--accent);
+}
+
+.site-nav-link:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: -2px;
+}
+
 .weather-widget {
 	min-width: 0;
 	width: min(100%, 980px);
