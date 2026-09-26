@@ -7,10 +7,11 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="dashboard">
+    <main class="dashboard news-dashboard">
         <header class="mission-header">
             <p class="mission-kicker">Emergency awareness center</p>
             <h1>News</h1>
+            <p class="news-intro">NOAA updates affecting the continental United States</p>
         </header>
         <nav class="site-nav" aria-label="Primary navigation">
             <a class="site-nav-link" href="main.html">Home</a>
@@ -19,6 +20,31 @@
             <a class="site-nav-link" href="pacific.html">Pacific</a>
             <a class="site-nav-link" href="#" target="_blank" rel="noopener noreferrer">The Mission <span aria-hidden="true">&#8599;</span></a>
         </nav>
+        <section class="news-board weather-widget" aria-labelledby="news-board-title">
+            <header class="widget-header news-board-header">
+                <div>
+                    <p class="eyebrow">National Oceanic and Atmospheric Administration</p>
+                    <h2 id="news-board-title">Hazard updates</h2>
+                </div>
+                <a class="news-source-link" href="https://www.noaa.gov/news" target="_blank" rel="noopener noreferrer">NOAA newsroom <span aria-hidden="true">&#8599;</span></a>
+            </header>
+            <div class="news-controls">
+                <label for="news-search">Search stories</label>
+                <div class="news-search-row">
+                    <input id="news-search" type="search" placeholder="Search hazards, places, or headlines" autocomplete="off">
+                    <button id="refresh-news" type="button">Refresh</button>
+                </div>
+            </div>
+            <p id="news-status" class="news-status" role="status" aria-live="polite">Loading NOAA updates...</p>
+            <ol id="news-list" class="news-list" aria-label="Recent NOAA hazard news">
+                <li class="news-empty">Connecting to the NOAA news feed...</li>
+            </ol>
+            <footer class="widget-footer news-footer">
+                <span>Source: NOAA news RSS</span>
+                <a href="https://www.noaa.gov/rss.xml" target="_blank" rel="noopener noreferrer">Open RSS feed <span aria-hidden="true">&#8599;</span></a>
+            </footer>
+        </section>
     </main>
+    <script src="news.js"></script>
 </body>
 </html>
